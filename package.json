@@ -1,0 +1,19 @@
+{
+  
+    "name": "socket-chat-example",
+  
+    "version": "0.0.1",
+  
+    "description": "Mon premier chat avec socket.io",
+    "type": "commonjs",
+    "dependencies": {
+  
+      
+    "express": "^4.21.2",
+    
+  
+      
+    "socket.io": "^4.8.1"
+  
+    }
+}

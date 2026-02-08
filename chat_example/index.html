@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cha'TSE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash-screen">
+        <img src="avatar/logo.png" alt="Logo Cha'TSE">
+        <h1>Bienvenue dans Cha'TSE</h1>
+    </div>
+        <div class="app-container">
+            <!-- Barre latérale -->
+            <aside class="sidebar">
+                <div class="user-section">
+                    <h2>👤 Configuration</h2>
+                    <input id="nickname" class="input-field" placeholder="Entrez votre pseudo" />
+                    <br> <!-- Saut de ligne -->
+                    <label>Choisissez un avatar :</label>
+                    <div id="avatar-grid" class="avatar-grid">
+                        <!-- Les images d'avatars seront ajoutées dynamiquement -->
+                    </div>
+                    <label>Ou téléchargez un avatar :</label>
+                    <input type="file" id="custom-avatar" accept="image/png" />
+                    <button id="set-nickname" class="button primary-button">Confirmer</button>
+                </div>
+
+                <div class="online-section">
+                    <h3>
+                        <img src="avatar/eyes.png" alt="Utilisateurs" class="icon"> Utilisateurs en ligne
+                        <span class="small-text">(cliquez pour envoyer un message privé)</span>
+                    </h3>
+                    <ul id="online-users" class="user-list"></ul>
+                    <button id="public-chat" class="button secondary-button">Revenir au chat public</button>
+                </div>                
+                
+
+                <div class="channel-section">
+                    <h3>
+                        <img src="avatar/msg.png" alt="Channels" class="icon"> Channels
+                    </h3>
+                    <ul id="channels" class="channel-list"></ul>
+                    <input id="new-channel" class="input-field" placeholder="Créer un nouveau channel" />
+                    <button id="create-channel" class="button secondary-button">Créer</button>
+                </div>
+                
+            </aside>
+
+            <!-- Section principale -->
+            <main class="chat-section">
+                <header class="chat-header">
+                    <img src="avatar/logo.png" alt="Logo Cha'TSE" class="chat-logo">
+                    <div>
+                        <h1 id="chat-title">Bienvenue dans le chat</h1>
+                        <p id="chat-mode">Mode actuel : Public</p>
+                    </div>
+                </header>
+                
+
+                <div class="messages-container">
+                    <ul id="messages" class="message-list"></ul>
+                    <div id="typing-notification" class="typing-notification"></div>
+                </div>
+
+
+                <form id="form" class="message-form">
+                    <input id="input" class="input-field" autocomplete="off" placeholder="Écrivez un message..." />
+                    <button class="button primary-button">Envoyer</button>
+                    <button id="toggle-gif-section" class="button secondary-button">Afficher les GIFs</button>
+                </form>
+
+                <!-- Section pour la sélection des GIFs -->
+                <div class="gif-section">
+                    <h3>Choisissez un GIF :</h3>
+                    <div id="gif-grid" class="gif-grid">
+                        <!-- Les GIFs seront ajoutés dynamiquement ici -->
+                    </div>
+                </div>
+            </main>
+        </div>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Script pour gérer le splash screen
+        setTimeout(() => {
+            document.getElementById('splash-screen').style.display = 'none';
+            document.getElementById('main-content').classList.remove('hidden');
+        }, 3000);
+    </script>
+</body>
+</html>
